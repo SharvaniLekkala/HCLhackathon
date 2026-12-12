@@ -21,11 +21,13 @@ def get_path(rel_path):
     return ROOT / rel_path
 
 
-# parsing any timestamp string into naive local time
+# normalizing timestamps to the factory's local replay clock (IST)
 def parse_ts(val):
     t = pd.Timestamp(val)
+    if pd.isna(t):
+        raise ValueError("A valid replay timestamp is required.")
     if t.tzinfo is not None:
-        t = t.tz_localize(None)
+        t = t.tz_convert("Asia/Kolkata").tz_localize(None)
     return t
 
 

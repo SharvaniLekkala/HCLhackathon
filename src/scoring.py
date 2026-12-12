@@ -96,11 +96,13 @@ def _score_row(row, plant_df, bundle, prev_row=None):
             xp = _prep_row(prev_row, bundle["features"])
             prev_p7 = float(bundle["horizons"][7]["cal"].transform(bundle["horizons"][7]["model"].predict_proba(xp)[:, 1])[0])
 
-        if p3 >= th["urgent_h3"] or p7 >= min(0.85, th["warning"] * 1.4):
+        # Calibration can produce a zero quantile threshold. Zero probability
+        # must still mean no alert, rather than making every asset urgent.
+        if (p3 > 0.0 and p3 >= th["urgent_h3"]) or (p7 > 0.0 and p7 >= min(0.85, th["warning"] * 1.4)):
             level = "Urgent"
-        elif p7 >= th["warning"] and prev_p7 >= th["watch"]:
+        elif p7 > 0.0 and p7 >= th["warning"] and prev_p7 >= th["watch"]:
             level = "Warning"
-        elif p7 >= th["watch"]:
+        elif p7 > 0.0 and p7 >= th["watch"]:
             level = "Watch"
         else:
             level = "Normal"

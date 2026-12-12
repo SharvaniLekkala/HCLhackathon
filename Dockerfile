@@ -6,7 +6,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 
 RUN pip install --no-cache-dir \
-    "pandas>=2.2" "pyarrow>=15" "numpy>=1.26" "scipy>=1.12" "scikit-learn>=1.4" \
+    "pandas>=2.2" "pyarrow>=15" "numpy>=1.26" "scipy>=1.12" "scikit-learn==1.8.0" \
     "lightgbm>=4.3" "joblib>=1.3" "pyyaml>=6" "python-dotenv>=1.0" "pydantic>=2.6" \
     "qdrant-client>=1.10" "google-genai>=1.0" "fastapi>=0.110" "uvicorn[standard]>=0.29" "httpx>=0.27"
 

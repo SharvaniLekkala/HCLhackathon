@@ -8,7 +8,10 @@ async function apiFetch(path, opts = {}) {
     ...opts,
   })
   const data = await res.json()
-  if (!res.ok) throw new Error(data.detail || 'Request failed')
+  if (!res.ok) {
+    const detail = Array.isArray(data.detail) ? data.detail.map((item) => item.msg).join('; ') : data.detail
+    throw new Error(detail || 'Request failed')
+  }
   return data
 }
 
@@ -68,35 +71,48 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
 
-  async function refreshAll(targetStamp = asOf) {
+  async function refreshAll(targetStamp, signal) {
     setBusy(true)
     setMsg('')
     try {
-      const [fl, cy, cs, dh, au] = await Promise.all([
-        apiFetch(`/api/fleet?as_of=${encodeURIComponent(targetStamp)}`),
-        apiFetch(`/api/cycle/latest?as_of=${encodeURIComponent(targetStamp)}`),
-        apiFetch('/api/cases'),
-        apiFetch(`/api/data-health?as_of=${encodeURIComponent(targetStamp)}`),
-        apiFetch('/api/audit'),
+      const stamp = encodeURIComponent(targetStamp)
+      const [fl, cy, dh] = await Promise.all([
+        apiFetch(`/api/fleet?as_of=${stamp}`, { signal }),
+        apiFetch(`/api/cycle/latest?as_of=${stamp}`, { signal }),
+        apiFetch(`/api/data-health?as_of=${stamp}`, { signal }),
       ])
+      // The cycle may create cases: read approvals and audit after it completes.
+      const [cs, au, md] = await Promise.all([
+        apiFetch(`/api/cases?as_of=${stamp}`, { signal }),
+        apiFetch('/api/audit', { signal }),
+        selectedId ? apiFetch(`/api/machines/${selectedId}?as_of=${stamp}`, { signal }) : null,
+      ])
+      if (signal.aborted) return
       setFleet(fl)
       setCycle(cy)
       setCases(cs)
       setHealth(dh)
       setAudit(au)
-      if (selectedId) {
-        const md = await apiFetch(`/api/machines/${selectedId}?as_of=${encodeURIComponent(targetStamp)}`)
-        setMachineData(md)
-      }
+      setMachineData(md)
     } catch (e) {
-      setMsg(e.message)
+      if (!signal.aborted) setMsg(e.message)
     } finally {
-      setBusy(false)
+      if (!signal.aborted) setBusy(false)
     }
   }
 
   useEffect(() => {
-    refreshAll(asOf)
+    const controller = new AbortController()
+    setFleet([])
+    setCycle(null)
+    setCases([])
+    setMachineData(null)
+    setHealth(null)
+    setAudit(null)
+    setWhatIfRes(null)
+    setCopilotAns(null)
+    refreshAll(asOf, controller.signal)
+    return () => controller.abort()
   }, [asOf])
 
   async function openMachine(mid) {
@@ -114,10 +130,10 @@ export default function App() {
     try {
       const cy = await apiFetch(`/api/cycle?as_of=${encodeURIComponent(asOf)}`, { method: 'POST' })
       setCycle(cy)
-      setCases(await apiFetch('/api/cases'))
+      setCases(await apiFetch(`/api/cases?as_of=${encodeURIComponent(asOf)}`))
       setAudit(await apiFetch('/api/audit'))
       setWhatIfRes(null)
-      setMsg(`Cycle completed at ${asOf}: ${cy.cases.length} cases created (pending approval).`)
+      setMsg(`Cycle completed at ${asOf}: ${cy.cases.length} cases available for review.`)
     } catch (e) {
       setMsg(e.message)
     } finally {
@@ -128,7 +144,7 @@ export default function App() {
   async function handleWhatIf(scenario) {
     setBusy(true)
     try {
-      setWhatIfRes(await apiFetch('/api/whatif', { method: 'POST', body: JSON.stringify(scenario) }))
+      setWhatIfRes(await apiFetch(`/api/whatif?as_of=${encodeURIComponent(asOf)}`, { method: 'POST', body: JSON.stringify(scenario) }))
     } catch (e) {
       setMsg(e.message)
     } finally {
@@ -137,16 +153,19 @@ export default function App() {
   }
 
   async function handleDecision(caseId, decision) {
+    setBusy(true)
     setMsg('')
     try {
       await apiFetch(`/api/cases/${caseId}/decision`, {
         method: 'POST',
         body: JSON.stringify({ decision, user, role, reason_code: reasonCode, note: `${decision} via UI` }),
       })
-      setCases(await apiFetch('/api/cases'))
+      setCases(await apiFetch(`/api/cases?as_of=${encodeURIComponent(asOf)}`))
       setAudit(await apiFetch('/api/audit'))
     } catch (e) {
       setMsg(`Governance check: ${e.message}`)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -169,6 +188,7 @@ export default function App() {
   const filteredFleet = fleet.filter(
     (r) => (plantFilter === 'All' || r.plant === plantFilter) && (typeFilter === 'All' || r.machine_type === typeFilter)
   )
+  const displayedPlan = whatIfRes?.plan || cycle?.plan
 
   return (
     <div>
@@ -179,9 +199,9 @@ export default function App() {
         </div>
         <div className="clock-bar">
           <label style={{ fontSize: 12 }}>Replay Clock (IST):</label>
-          <input type="text" value={asOf} onChange={(e) => setAsOf(e.target.value)} style={{ width: 155 }} />
-          <button className="secondary" onClick={() => setAsOf('2026-09-21T12:00')}>Sep 21 (4d pre-fail)</button>
-          <button className="secondary" onClick={() => setAsOf('2026-09-25T18:00')}>Sep 25 (fail day)</button>
+          <input type="datetime-local" value={asOf} onChange={(e) => setAsOf(e.target.value)} disabled={busy} />
+          <button className="secondary" disabled={busy} onClick={() => setAsOf('2026-09-21T12:00')}>Sep 21 (4d pre-fail)</button>
+          <button className="secondary" disabled={busy} onClick={() => setAsOf('2026-09-25T18:00')}>Sep 25 (fail day)</button>
           <button onClick={handleRunCycle} disabled={busy}>{busy ? 'Working...' : 'Run Cycle'}</button>
         </div>
       </header>
@@ -223,7 +243,7 @@ export default function App() {
                 </tr>
               </thead>
               <tbody>
-                {filteredFleet.slice(0, 30).map((r) => (
+                {filteredFleet.map((r) => (
                   <tr key={r.machine_id} className="clickable" onClick={() => openMachine(r.machine_id)}>
                     <td><b>{r.machine_id}</b></td>
                     <td>{r.plant} · {r.machine_type}</td>
@@ -280,10 +300,10 @@ export default function App() {
               <h2 style={{ marginTop: 0 }}>Shift Decision Summary</h2>
               <p>{cycle.summary}</p>
               <div className="row-flex">
-                <button onClick={() => handleWhatIf({ kind: 'spare_delayed', target: 'bearing_kit', value: 3 })}>What-If: Bearing Kit Delayed 3d</button>
-                <button onClick={() => handleWhatIf({ kind: 'technician_absent', target: 'T-001', value: 1 })}>What-If: Tech T-001 Absent</button>
-                <button onClick={() => handleWhatIf({ kind: 'demand_up', target: null, value: 30 })}>What-If: Demand +30%</button>
-                <button onClick={() => handleWhatIf({ kind: 'machine_offline', target: 'M-068', value: 1 })}>What-If: M-068 Offline</button>
+                <button disabled={busy} onClick={() => handleWhatIf({ kind: 'spare_delayed', target: 'bearing_kit', value: 3 })}>What-If: Bearing Kit Delayed 3d</button>
+                <button disabled={busy} onClick={() => handleWhatIf({ kind: 'technician_absent', target: 'T-001', value: 1 })}>What-If: Tech T-001 Absent</button>
+                <button disabled={busy} onClick={() => handleWhatIf({ kind: 'demand_up', target: null, value: 30 })}>What-If: Demand +30%</button>
+                <button disabled={busy} onClick={() => handleWhatIf({ kind: 'machine_offline', target: 'M-068', value: 1 })}>What-If: M-068 Offline</button>
               </div>
               {whatIfRes && (
                 <div className="warn-box">
@@ -294,11 +314,11 @@ export default function App() {
             </div>
 
             <div className="card">
-              <h3>Maintenance Plan ({cycle.plan.solver}) · Avoids ₹{(cycle.plan.total_expected_loss_avoided_inr / 1e5).toFixed(1)} lakh</h3>
+              <h3>Maintenance Plan ({displayedPlan.scenario}, {displayedPlan.solver}) · Avoids ₹{(displayedPlan.total_expected_loss_avoided_inr / 1e5).toFixed(1)} lakh</h3>
               <table>
                 <thead><tr><th>Machine</th><th>Action</th><th>Status</th><th>Slot / Tech</th><th>Notes / Risk of Waiting</th></tr></thead>
                 <tbody>
-                  {cycle.plan.items.slice(0, 25).map((it, idx) => (
+                  {displayedPlan.items.map((it, idx) => (
                     <tr key={idx}>
                       <td><b>{it.machine_id}</b></td>
                       <td>{it.action}</td>
@@ -347,9 +367,9 @@ export default function App() {
                   </div>
                 )}
                 <div className="row-flex" style={{ marginTop: 12 }}>
-                  <button className="success" onClick={() => handleDecision(c.case_id, 'approve')}>Approve</button>
-                  <button className="secondary" onClick={() => handleDecision(c.case_id, 'edit')}>Edit</button>
-                  <button className="danger" onClick={() => handleDecision(c.case_id, 'reject')}>Reject</button>
+                  <button className="success" disabled={busy || c.status !== 'pending_approval'} onClick={() => handleDecision(c.case_id, 'approve')}>Approve</button>
+                  <button className="secondary" disabled={busy || c.status !== 'pending_approval'} onClick={() => handleDecision(c.case_id, 'edit')}>Edit</button>
+                  <button className="danger" disabled={busy || c.status !== 'pending_approval'} onClick={() => handleDecision(c.case_id, 'reject')}>Reject</button>
                 </div>
               </div>
             ))}

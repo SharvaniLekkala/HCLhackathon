@@ -7,3 +7,4 @@ frontend/dist
 artifacts/qdrant
 artifacts/app.db
 .env
+.venv

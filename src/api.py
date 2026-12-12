@@ -3,7 +3,7 @@ import math
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.config import get_cfg, is_safe_mode
+from src.config import get_cfg, is_safe_mode, parse_ts
 from src.diagnosis import ask_copilot
 from src.planner import run_cycle, run_whatif
 from src.schemas import CopilotRequest, Decision, WhatIfScenario
@@ -16,7 +16,11 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 # picking default replay timestamp when as_of is not passed
 def _stamp(as_of):
-    return as_of or get_cfg()["api"]["default_as_of"]
+    value = get_cfg()["api"]["default_as_of"] if as_of is None else as_of
+    try:
+        return parse_ts(value).isoformat()
+    except (ValueError, TypeError, OverflowError):
+        raise HTTPException(status_code=422, detail="as_of must be a valid replay timestamp.")
 
 
 # converting dataframe rows into json-safe dicts
@@ -71,16 +75,17 @@ def trigger_cycle(as_of: str | None = None):
 
 @app.get("/api/cycle/latest")
 def latest_cycle(as_of: str | None = None):
-    cy = load_latest_cycle()
+    stamp = _stamp(as_of)
+    cy = load_latest_cycle(stamp, safe_mode=is_safe_mode())
     if cy is None:
-        cy = run_cycle(_stamp(as_of))
+        cy = run_cycle(stamp)
         save_cycle(cy)
     return cy
 
 
 @app.get("/api/cases")
-def cases():
-    return list_cases()
+def cases(as_of: str | None = None):
+    return list_cases(_stamp(as_of) if as_of is not None else None)
 
 
 @app.post("/api/cases/{case_id}/decision")
@@ -96,17 +101,17 @@ def decide(case_id: str, dec: Decision):
 
 
 @app.post("/api/whatif")
-def whatif(scenario: WhatIfScenario):
-    cy = load_latest_cycle()
-    if cy is None:
-        cy = run_cycle(_stamp(None))
-        save_cycle(cy)
+def whatif(scenario: WhatIfScenario, as_of: str | None = None):
+    cy = latest_cycle(as_of)
     return run_whatif(cy, scenario)
 
 
 @app.post("/api/copilot")
 def copilot(req: CopilotRequest):
-    return ask_copilot(req)
+    try:
+        return ask_copilot(req)
+    except KeyError:
+        raise HTTPException(status_code=404, detail=f"Machine {req.machine_id} not found")
 
 
 @app.get("/api/data-health")

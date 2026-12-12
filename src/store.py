@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -159,14 +160,18 @@ def _sha(prev_hash, payload):
 
 # appending a tamper-evident audit entry
 def add_audit(actor, event, data):
-    con = _db()
+    with closing(_db()) as con, con:
+        con.execute("BEGIN IMMEDIATE")
+        _append_audit(con, actor, event, data)
+
+
+def _append_audit(con, actor, event, data):
+    """Append using the caller's write transaction so audit links cannot race."""
     row = con.execute("SELECT hash FROM audit_log ORDER BY id DESC LIMIT 1").fetchone()
     prev_h = row["hash"] if row else "GENESIS"
     payload = json.dumps(data, sort_keys=True, default=str)
     h = _sha(prev_h, payload)
     con.execute("INSERT INTO audit_log (at, actor, event, payload, prev_hash, hash) VALUES (?, ?, ?, ?, ?, ?)", (datetime.now(timezone.utc).isoformat(), actor, event, payload, prev_h, h))
-    con.commit()
-    con.close()
 
 
 # verifying every link in the sha256 audit chain
@@ -191,29 +196,41 @@ def list_audit():
 
 # saving a decision cycle and its pending cases into sqlite
 def save_cycle(cycle):
-    con = _db()
-    con.execute("INSERT INTO cycles (as_of, json) VALUES (?, ?)", (cycle.as_of.isoformat(), cycle.model_dump_json()))
-    for c in cycle.cases:
-        con.execute("INSERT OR REPLACE INTO cases (case_id, machine_id, status, json, approvals_json) VALUES (?, ?, ?, ?, ?)", (c.case_id, c.machine_id, c.status, c.model_dump_json(), "[]"))
-    con.commit()
-    con.close()
-    add_audit("system", "cycle_run", {"as_of": cycle.as_of.isoformat(), "cases": len(cycle.cases), "safe_mode": cycle.safe_mode})
+    with closing(_db()) as con, con:
+        con.execute("BEGIN IMMEDIATE")
+        for c in cycle.cases:
+            con.execute("INSERT INTO cases (case_id, machine_id, status, json, approvals_json) VALUES (?, ?, ?, ?, ?) ON CONFLICT(case_id) DO NOTHING", (c.case_id, c.machine_id, c.status, c.model_dump_json(), "[]"))
+        cycle.cases = [Case.model_validate_json(con.execute("SELECT json FROM cases WHERE case_id = ?", (c.case_id,)).fetchone()["json"]) for c in cycle.cases]
+        con.execute("INSERT INTO cycles (as_of, json) VALUES (?, ?)", (parse_ts(cycle.as_of).isoformat(), cycle.model_dump_json()))
+        _append_audit(con, "system", "cycle_run", {"as_of": cycle.as_of.isoformat(), "cases": len(cycle.cases), "safe_mode": cycle.safe_mode})
 
 
-def load_latest_cycle():
-    con = _db()
-    row = con.execute("SELECT json FROM cycles ORDER BY id DESC LIMIT 1").fetchone()
-    con.close()
-    return CycleResult.model_validate_json(row["json"]) if row else None
+def load_latest_cycle(as_of=None, safe_mode=None):
+    with closing(_db()) as con:
+        if as_of is None:
+            rows = con.execute("SELECT json FROM cycles ORDER BY id DESC")
+        else:
+            rows = con.execute("SELECT json FROM cycles WHERE as_of = ? ORDER BY id DESC", (parse_ts(as_of).isoformat(),))
+        for row in rows:
+            cycle = CycleResult.model_validate_json(row["json"])
+            if safe_mode is None or cycle.safe_mode == safe_mode:
+                for idx, case in enumerate(cycle.cases):
+                    saved = con.execute("SELECT json FROM cases WHERE case_id = ?", (case.case_id,)).fetchone()
+                    if saved:
+                        cycle.cases[idx] = Case.model_validate_json(saved["json"])
+                return cycle
+    return None
 
 
-def list_cases():
+def list_cases(as_of=None):
     con = _db()
     rows = con.execute("SELECT json, approvals_json, status FROM cases ORDER BY case_id DESC").fetchall()
     con.close()
     out = []
     for r in rows:
         c = json.loads(r["json"])
+        if as_of is not None and parse_ts(c["as_of"]) != parse_ts(as_of):
+            continue
         c["status"] = r["status"]
         c["approvals"] = json.loads(r["approvals_json"])
         out.append(c)
@@ -222,46 +239,42 @@ def list_cases():
 
 # applying human decision while enforcing role and 2-person approval rules
 def save_decision(case_id, dec):
+    dec = Decision.model_validate(dec)
     if dec.role == "operator":
         raise PermissionError("Operators cannot approve, reject, or edit cases.")
 
-    con = _db()
-    row = con.execute("SELECT json, approvals_json FROM cases WHERE case_id = ?", (case_id,)).fetchone()
-    if not row:
-        con.close()
-        raise KeyError(f"Case {case_id} not found")
+    with closing(_db()) as con, con:
+        con.execute("BEGIN IMMEDIATE")
+        row = con.execute("SELECT json, approvals_json, status FROM cases WHERE case_id = ?", (case_id,)).fetchone()
+        if not row:
+            raise KeyError(f"Case {case_id} not found")
 
-    c = Case.model_validate_json(row["json"])
-    approvals = json.loads(row["approvals_json"])
+        c = Case.model_validate_json(row["json"])
+        approvals = json.loads(row["approvals_json"])
+        if row["status"] != "pending_approval":
+            raise ValueError(f"Case {case_id} is already {row['status']}.")
+        if dec.decision in ("reject", "edit") and not (dec.reason_code and dec.reason_code.strip()):
+            raise ValueError("reason_code is required for reject or edit.")
 
-    if dec.decision in ("reject", "edit") and not (dec.reason_code and dec.reason_code.strip()):
-        con.close()
-        raise ValueError("reason_code is required for reject or edit.")
+        if dec.decision == "approve":
+            if c.required_role == "manager" and dec.role not in ("manager", "admin"):
+                raise PermissionError("High-criticality cases require manager or admin role.")
+            if any(a["user"] == dec.user for a in approvals):
+                raise ValueError(f"User {dec.user} already approved {case_id}.")
 
-    if dec.decision == "approve":
-        if c.required_role == "manager" and dec.role not in ("manager", "admin"):
-            con.close()
-            raise PermissionError("High-criticality cases require manager or admin role.")
-        if any(a["user"] == dec.user for a in approvals):
-            con.close()
-            raise ValueError(f"User {dec.user} already approved {case_id}.")
-
-        approvals.append({"user": dec.user, "role": dec.role, "note": dec.note, "at": datetime.now(timezone.utc).isoformat()})
-        if len(approvals) >= c.approvals_needed:
-            new_status = "work_order_created"
-            action = c.plan_item.action if c.plan_item else "inspect"
-            con.execute("INSERT OR REPLACE INTO work_orders (wo_id, case_id, machine_id, action, created_at) VALUES (?, ?, ?, ?, ?)", (f"WO-{case_id}", case_id, c.machine_id, action, datetime.now(timezone.utc).isoformat()))
+            approvals.append({"user": dec.user, "role": dec.role, "note": dec.note, "at": datetime.now(timezone.utc).isoformat()})
+            if len(approvals) >= c.approvals_needed:
+                new_status = "work_order_created"
+                action = c.plan_item.action if c.plan_item else "inspect"
+                con.execute("INSERT INTO work_orders (wo_id, case_id, machine_id, action, created_at) VALUES (?, ?, ?, ?, ?)", (f"WO-{case_id}", case_id, c.machine_id, action, datetime.now(timezone.utc).isoformat()))
+            else:
+                new_status = "pending_approval"
+        elif dec.decision == "reject":
+            new_status = "rejected"
         else:
-            new_status = "pending_approval"
-    elif dec.decision == "reject":
-        new_status = "rejected"
-    else:
-        new_status = "edited"
+            new_status = "edited"
 
-    c.status = new_status
-    con.execute("UPDATE cases SET status = ?, json = ?, approvals_json = ? WHERE case_id = ?", (new_status, c.model_dump_json(), json.dumps(approvals), case_id))
-    con.commit()
-    con.close()
-
-    add_audit(dec.user, f"case_{dec.decision}", {"case_id": case_id, "machine_id": c.machine_id, "role": dec.role, "status": new_status})
-    return next(x for x in list_cases() if x["case_id"] == case_id)
+        c.status = new_status
+        con.execute("UPDATE cases SET status = ?, json = ?, approvals_json = ? WHERE case_id = ?", (new_status, c.model_dump_json(), json.dumps(approvals), case_id))
+        _append_audit(con, dec.user, f"case_{dec.decision}", {"case_id": case_id, "machine_id": c.machine_id, "role": dec.role, "status": new_status})
+        return dict(c.model_dump(mode="json"), approvals=approvals)

@@ -1,6 +1,7 @@
 # defining simple pydantic models for api responses and payloads
 from datetime import datetime
-from pydantic import BaseModel, Field
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class SensorCheck(BaseModel):
@@ -131,9 +132,11 @@ class CycleResult(BaseModel):
 
 
 class Decision(BaseModel):
-    decision: str
-    user: str
-    role: str
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    decision: Literal["approve", "reject", "edit"]
+    user: str = Field(min_length=1)
+    role: Literal["operator", "planner", "manager", "admin"]
     reason_code: str | None = None
     note: str | None = None
 

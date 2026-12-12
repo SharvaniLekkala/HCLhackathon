@@ -9,4 +9,4 @@ artifacts/app.db
 artifacts/db/
 frontend/node_modules/
 frontend/dist/
-README.md
+.venv/

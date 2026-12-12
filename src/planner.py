@@ -93,7 +93,7 @@ def build_plan(risks, as_of, scenario=None):
         elif scenario.kind == "spare_delayed" and scenario.target:
             stock[scenario.target] = 0
         elif scenario.kind == "demand_up":
-            mult *= 1.0 + float(scenario.value or 30.0) / 100.0
+            mult *= 1.0 + float(30.0 if scenario.value is None else scenario.value) / 100.0
         elif scenario.kind == "machine_offline" and scenario.target:
             offline_mid = scenario.target
 
@@ -120,7 +120,13 @@ def build_plan(risks, as_of, scenario=None):
     items = []
     total_avoided = 0.0
     for r, act, dur, skill, cost, part in tasks:
-        if part and stock.get(part, 0) <= 0 and scenario and scenario.kind == "spare_delayed":
+        if r.alert_level == "Urgent" and r.criticality == "High":
+            items.append(PlanItem(
+                machine_id=r.machine_id, action="escalate_stop_decision", status="needs_human_decision",
+                reason="Urgent High-criticality asset: human manager approval needed.",
+            ))
+
+        if part and stock.get(part, 0) <= 0:
             items.append(PlanItem(
                 machine_id=r.machine_id, action=act, status="blocked", duration_h=dur,
                 part_required=part, reason=f"Blocked: {part} delayed/out of stock.",
@@ -163,12 +169,6 @@ def build_plan(risks, as_of, scenario=None):
                 risk_of_waiting=_wait_text(r, cost),
             ))
 
-        if r.alert_level == "Urgent" and r.criticality == "High":
-            items.append(PlanItem(
-                machine_id=r.machine_id, action="escalate_stop_decision", status="needs_human_decision",
-                reason="Urgent High-criticality asset: human manager approval needed.",
-            ))
-
     return MaintenancePlan(
         as_of=cutoff,
         scenario=f"{scenario.kind}:{scenario.target}" if scenario else "base",
@@ -188,8 +188,12 @@ def run_whatif(cycle, scenario):
         prev = base_map.get((it.machine_id, it.action))
         if prev is None:
             changes.append(f"{it.machine_id}: added ({it.status})")
-        elif prev.status != it.status or prev.day != it.day or prev.technician_id != it.technician_id:
-            changes.append(f"{it.machine_id}: {prev.status} (D{prev.day} {prev.technician_id or '-'}) -> {it.status} (D{it.day} {it.technician_id or '-'})")
+        elif (prev.status, prev.day, prev.shift, prev.technician_id) != (it.status, it.day, it.shift, it.technician_id):
+            changes.append(f"{it.machine_id}: {prev.status} (D{prev.day} {prev.shift or '-'} {prev.technician_id or '-'}) -> {it.status} (D{it.day} {it.shift or '-'} {it.technician_id or '-'})")
+    new_keys = {(i.machine_id, i.action) for i in new_plan.items}
+    for key, it in base_map.items():
+        if key not in new_keys:
+            changes.append(f"{it.machine_id}: removed {it.action} ({it.status})")
     if not changes:
         changes.append("No schedule changes under this scenario.")
     extra = max(0.0, cycle.plan.total_expected_loss_avoided_inr - new_plan.total_expected_loss_avoided_inr)
@@ -214,11 +218,11 @@ def run_cycle(as_of):
     plan_map = {i.machine_id: i for i in plan.items if i.action != "escalate_stop_decision"}
 
     cases = []
-    for idx, r in enumerate(triaged, start=1):
+    for r in triaged:
         req_role = "manager" if r.criticality == "High" else "planner"
         needed = 2 if (r.alert_level == "Urgent" and r.criticality == "High") else 1
         cases.append(Case(
-            case_id=f"CASE-{cutoff.strftime('%Y%m%d%H')}-{idx:02d}",
+            case_id=f"CASE-{cutoff.strftime('%Y%m%d%H%M%S%f')}-{r.machine_id}",
             machine_id=r.machine_id,
             as_of=cutoff.to_pydatetime(),
             risk=r,
@@ -235,6 +239,6 @@ def run_cycle(as_of):
     summary = (
         f"Shift cycle at {cutoff.strftime('%Y-%m-%d %H:%M')}: {len(triaged)} machines triaged. "
         f"Scheduled {sched_n} jobs avoiding ~₹{plan.total_expected_loss_avoided_inr/1e5:.1f} lakh; "
-        f"{def_n} deferred/blocked. All {len(cases)} cases await human approval."
+        f"{def_n} deferred/blocked. {len(cases)} cases available for human review."
     )
     return CycleResult(as_of=cutoff.to_pydatetime(), safe_mode=is_safe_mode(), fleet=fleet, cases=cases, plan=plan, summary=summary, warnings=warnings)
