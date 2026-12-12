@@ -1,0 +1,17 @@
+{
+  "active_family": "lgbm",
+  "bundles": [
+    {
+      "path": "artifacts/models/model_20260810.joblib",
+      "train_end": "2026-08-10T18:00"
+    },
+    {
+      "path": "artifacts/models/model_20260831.joblib",
+      "train_end": "2026-08-31T18:00"
+    },
+    {
+      "path": "artifacts/models/model_20261001.joblib",
+      "train_end": "2026-10-01T18:00"
+    }
+  ]
+}

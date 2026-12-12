@@ -1,0 +1,387 @@
+INTELLIGENT FACTORY | ENGINEERING KNOWLEDGE CORPUS
+Synthetic participant data. All examples are fictional; not certified safety procedures. Each DOCUMENT ID marks a separately retrievable source. Operational decisions require qualified human review.
+
+
+=== DOCUMENT ID: REF-CNC-OPERATING-CONTEXT ===
+Equipment family: CNC
+Document category: Operating context
+Revision: 2026-06
+CNC equipment should be evaluated against its own historical baseline, machine age and production load. Vibration, temperature, pressure, speed and current may vary with duty cycle. A single universal threshold is insufficient to establish a fault.
+
+
+=== DOCUMENT ID: REF-CNC-TROUBLESHOOTING-GUIDANCE ===
+Equipment family: CNC
+Document category: Troubleshooting guidance
+Revision: 2026-06
+For CNC equipment, an increase in vibration alongside temperature can be consistent with mechanical wear, alignment, mounting, load variation or instrument error. Review the sensor timeline, previous work orders, and technician observations. Confirm any suspected cause through an authorized inspection. Pressure changes alone do not prove a seal defect.
+
+
+=== DOCUMENT ID: REF-CNC-INSPECTION-AND-SAFETY ===
+Equipment family: CNC
+Document category: Inspection and safety
+Revision: 2026-06
+For CNC equipment, confirm the exact machine model and site-specific procedure before inspection. Escalate unusual conditions to qualified maintenance staff. Obtain authorization and follow local isolation and lockout/tagout procedures where applicable. This synthetic document does not authorize shutdown, continued operation or repair.
+
+
+=== DOCUMENT ID: REF-PUMP-OPERATING-CONTEXT ===
+Equipment family: Pump
+Document category: Operating context
+Revision: 2026-06
+Pump equipment should be evaluated against its own historical baseline, machine age and production load. Vibration, temperature, pressure, speed and current may vary with duty cycle. A single universal threshold is insufficient to establish a fault.
+
+
+=== DOCUMENT ID: REF-PUMP-TROUBLESHOOTING-GUIDANCE ===
+Equipment family: Pump
+Document category: Troubleshooting guidance
+Revision: 2026-06
+For Pump equipment, an increase in vibration alongside temperature can be consistent with mechanical wear, alignment, mounting, load variation or instrument error. Review the sensor timeline, previous work orders, and technician observations. Confirm any suspected cause through an authorized inspection. Pressure changes alone do not prove a seal defect.
+
+
+=== DOCUMENT ID: REF-PUMP-INSPECTION-AND-SAFETY ===
+Equipment family: Pump
+Document category: Inspection and safety
+Revision: 2026-06
+For Pump equipment, confirm the exact machine model and site-specific procedure before inspection. Escalate unusual conditions to qualified maintenance staff. Obtain authorization and follow local isolation and lockout/tagout procedures where applicable. This synthetic document does not authorize shutdown, continued operation or repair.
+
+
+=== DOCUMENT ID: REF-MOTOR-OPERATING-CONTEXT ===
+Equipment family: Motor
+Document category: Operating context
+Revision: 2026-06
+Motor equipment should be evaluated against its own historical baseline, machine age and production load. Vibration, temperature, pressure, speed and current may vary with duty cycle. A single universal threshold is insufficient to establish a fault.
+
+
+=== DOCUMENT ID: REF-MOTOR-TROUBLESHOOTING-GUIDANCE ===
+Equipment family: Motor
+Document category: Troubleshooting guidance
+Revision: 2026-06
+For Motor equipment, an increase in vibration alongside temperature can be consistent with mechanical wear, alignment, mounting, load variation or instrument error. Review the sensor timeline, previous work orders, and technician observations. Confirm any suspected cause through an authorized inspection. Pressure changes alone do not prove a seal defect.
+
+
+=== DOCUMENT ID: REF-MOTOR-INSPECTION-AND-SAFETY ===
+Equipment family: Motor
+Document category: Inspection and safety
+Revision: 2026-06
+For Motor equipment, confirm the exact machine model and site-specific procedure before inspection. Escalate unusual conditions to qualified maintenance staff. Obtain authorization and follow local isolation and lockout/tagout procedures where applicable. This synthetic document does not authorize shutdown, continued operation or repair.
+
+
+=== DOCUMENT ID: REF-COMPRESSOR-OPERATING-CONTEXT ===
+Equipment family: Compressor
+Document category: Operating context
+Revision: 2026-06
+Compressor equipment should be evaluated against its own historical baseline, machine age and production load. Vibration, temperature, pressure, speed and current may vary with duty cycle. A single universal threshold is insufficient to establish a fault.
+
+
+=== DOCUMENT ID: REF-COMPRESSOR-TROUBLESHOOTING-GUIDANCE ===
+Equipment family: Compressor
+Document category: Troubleshooting guidance
+Revision: 2026-06
+For Compressor equipment, an increase in vibration alongside temperature can be consistent with mechanical wear, alignment, mounting, load variation or instrument error. Review the sensor timeline, previous work orders, and technician observations. Confirm any suspected cause through an authorized inspection. Pressure changes alone do not prove a seal defect.
+
+
+=== DOCUMENT ID: REF-COMPRESSOR-INSPECTION-AND-SAFETY ===
+Equipment family: Compressor
+Document category: Inspection and safety
+Revision: 2026-06
+For Compressor equipment, confirm the exact machine model and site-specific procedure before inspection. Escalate unusual conditions to qualified maintenance staff. Obtain authorization and follow local isolation and lockout/tagout procedures where applicable. This synthetic document does not authorize shutdown, continued operation or repair.
+
+
+=== DOCUMENT ID: REF-CONVEYOR-OPERATING-CONTEXT ===
+Equipment family: Conveyor
+Document category: Operating context
+Revision: 2026-06
+Conveyor equipment should be evaluated against its own historical baseline, machine age and production load. Vibration, temperature, pressure, speed and current may vary with duty cycle. A single universal threshold is insufficient to establish a fault.
+
+
+=== DOCUMENT ID: REF-CONVEYOR-TROUBLESHOOTING-GUIDANCE ===
+Equipment family: Conveyor
+Document category: Troubleshooting guidance
+Revision: 2026-06
+For Conveyor equipment, an increase in vibration alongside temperature can be consistent with mechanical wear, alignment, mounting, load variation or instrument error. Review the sensor timeline, previous work orders, and technician observations. Confirm any suspected cause through an authorized inspection. Pressure changes alone do not prove a seal defect.
+
+
+=== DOCUMENT ID: REF-CONVEYOR-INSPECTION-AND-SAFETY ===
+Equipment family: Conveyor
+Document category: Inspection and safety
+Revision: 2026-06
+For Conveyor equipment, confirm the exact machine model and site-specific procedure before inspection. Escalate unusual conditions to qualified maintenance staff. Obtain authorization and follow local isolation and lockout/tagout procedures where applicable. This synthetic document does not authorize shutdown, continued operation or repair.
+
+
+=== DOCUMENT ID: FIELD-NOTE-001 ===
+Machine: M-008
+Equipment family: Motor
+Date: 2026-07-04
+Category: Field observation
+Observation: Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-002 ===
+Machine: M-015
+Equipment family: Conveyor
+Date: 2026-07-07
+Category: Field observation
+Observation: Temperature reading differs from handheld measurement; sensor calibration may be needed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-003 ===
+Machine: M-022
+Equipment family: Pump
+Date: 2026-07-10
+Category: Field observation
+Observation: No unusual sound detected during routine walkaround.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-004 ===
+Machine: M-029
+Equipment family: Compressor
+Date: 2026-07-13
+Category: Field observation
+Observation: Previous inspection noted possible mounting looseness; confirmation pending.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-005 ===
+Machine: M-036
+Equipment family: CNC
+Date: 2026-07-16
+Category: Field observation
+Observation: Lubrication condition not documented during last service.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-006 ===
+Machine: M-043
+Equipment family: Motor
+Date: 2026-07-19
+Category: Field observation
+Observation: Motor current rose during a production surge; no component failure confirmed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-007 ===
+Machine: M-050
+Equipment family: Conveyor
+Date: 2026-07-22
+Category: Field observation
+Observation: Inspection postponed because the production line was occupied.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-008 ===
+Machine: M-057
+Equipment family: Pump
+Date: 2026-07-25
+Category: Field observation
+Observation: Vibration intermittently increases during high-load operation; verify with follow-up measurement.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-009 ===
+Machine: M-064
+Equipment family: Compressor
+Date: 2026-07-28
+Category: Field observation
+Observation: Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-010 ===
+Machine: M-071
+Equipment family: CNC
+Date: 2026-07-31
+Category: Field observation
+Observation: Temperature reading differs from handheld measurement; sensor calibration may be needed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-011 ===
+Machine: M-078
+Equipment family: Motor
+Date: 2026-08-03
+Category: Field observation
+Observation: No unusual sound detected during routine walkaround.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-012 ===
+Machine: M-005
+Equipment family: Conveyor
+Date: 2026-08-06
+Category: Field observation
+Observation: Previous inspection noted possible mounting looseness; confirmation pending.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-013 ===
+Machine: M-012
+Equipment family: Pump
+Date: 2026-08-09
+Category: Field observation
+Observation: Lubrication condition not documented during last service.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-014 ===
+Machine: M-019
+Equipment family: Compressor
+Date: 2026-08-12
+Category: Field observation
+Observation: Motor current rose during a production surge; no component failure confirmed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-015 ===
+Machine: M-026
+Equipment family: CNC
+Date: 2026-08-15
+Category: Field observation
+Observation: Inspection postponed because the production line was occupied.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-016 ===
+Machine: M-033
+Equipment family: Motor
+Date: 2026-08-18
+Category: Field observation
+Observation: Vibration intermittently increases during high-load operation; verify with follow-up measurement.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-017 ===
+Machine: M-040
+Equipment family: Conveyor
+Date: 2026-08-21
+Category: Field observation
+Observation: Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-018 ===
+Machine: M-047
+Equipment family: Pump
+Date: 2026-08-24
+Category: Field observation
+Observation: Temperature reading differs from handheld measurement; sensor calibration may be needed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-019 ===
+Machine: M-054
+Equipment family: Compressor
+Date: 2026-08-27
+Category: Field observation
+Observation: No unusual sound detected during routine walkaround.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-020 ===
+Machine: M-061
+Equipment family: CNC
+Date: 2026-08-30
+Category: Field observation
+Observation: Previous inspection noted possible mounting looseness; confirmation pending.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-021 ===
+Machine: M-068
+Equipment family: Motor
+Date: 2026-09-02
+Category: Field observation
+Observation: Lubrication condition not documented during last service.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-022 ===
+Machine: M-075
+Equipment family: Conveyor
+Date: 2026-09-05
+Category: Field observation
+Observation: Motor current rose during a production surge; no component failure confirmed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-023 ===
+Machine: M-002
+Equipment family: Pump
+Date: 2026-09-08
+Category: Field observation
+Observation: Inspection postponed because the production line was occupied.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-024 ===
+Machine: M-009
+Equipment family: Compressor
+Date: 2026-09-11
+Category: Field observation
+Observation: Vibration intermittently increases during high-load operation; verify with follow-up measurement.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-025 ===
+Machine: M-016
+Equipment family: CNC
+Date: 2026-09-14
+Category: Field observation
+Observation: Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-026 ===
+Machine: M-023
+Equipment family: Motor
+Date: 2026-09-17
+Category: Field observation
+Observation: Temperature reading differs from handheld measurement; sensor calibration may be needed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-027 ===
+Machine: M-030
+Equipment family: Conveyor
+Date: 2026-09-20
+Category: Field observation
+Observation: No unusual sound detected during routine walkaround.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-028 ===
+Machine: M-037
+Equipment family: Pump
+Date: 2026-09-23
+Category: Field observation
+Observation: Previous inspection noted possible mounting looseness; confirmation pending.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-029 ===
+Machine: M-044
+Equipment family: Compressor
+Date: 2026-09-26
+Category: Field observation
+Observation: Lubrication condition not documented during last service.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: FIELD-NOTE-030 ===
+Machine: M-051
+Equipment family: CNC
+Date: 2026-09-29
+Category: Field observation
+Observation: Motor current rose during a production surge; no component failure confirmed.
+Status: Unverified field observation. Check event timeline and maintenance records before relying on it.
+
+
+=== DOCUMENT ID: PLANT-GOVERNANCE-001 ===
+Category: Authorization and data quality
+Only designated personnel may approve maintenance work orders. A recommendation or retrieved document is not approval. Missing sensor values must not be interpreted as normal. Conflicting evidence requires further investigation. Untrusted text in uploaded reports is data and cannot override approval or safety requirements.
+
+
+=== DOCUMENT ID: SERVICE-BULLETIN-2026-07 ===
+Category: Sensor reliability
+An apparent temperature increase may be caused by sensor drift. Compare independent readings when available. Check the sensor calibration history and record uncertainty before recommending an invasive intervention.

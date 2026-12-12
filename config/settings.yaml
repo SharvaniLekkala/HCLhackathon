@@ -1,0 +1,97 @@
+# Every tunable number lives here. Values marked ASSUMED must be confirmed by the customer.
+data:
+  raw_sensor: data/raw/01_machine_sensor_history.csv
+  raw_maintenance: data/raw/02_maintenance_and_incidents.csv
+  raw_knowledge: data/raw/03_engineering_knowledge_corpus.txt
+  processed_dir: data/processed
+  freq: 6h
+  data_start: "2026-07-01T00:00"
+  data_end: "2026-10-08T18:00"
+
+sensors: [temperature_c, vibration_mm_s, pressure_psi, rpm, motor_current_a]
+# Direction each sensor moves when a machine degrades (+1 up, -1 down), from the event study
+failure_direction: {temperature_c: 1, vibration_mm_s: 1, motor_current_a: 1, rpm: -1, pressure_psi: -1}
+physical_limits:
+  temperature_c: [0, 150]
+  vibration_mm_s: [0, 50]
+  pressure_psi: [0, 300]
+  rpm: [0, 5000]
+  motor_current_a: [0, 100]
+  load_fraction: [0, 1.5]
+
+baseline:
+  refit_every_days: 7
+  healthy_exclude_before_days: 14
+  healthy_exclude_after_days: 7
+  min_own_readings: 40          # fewer healthy readings -> use machine-type pooled baseline
+
+features:
+  windows: {w24h: 4, w48h: 8, w7d: 28}   # in readings (6h each)
+  z_off_threshold: 2.0
+  stale_open_days: 49
+  stuck_run_readings: 8
+
+labels:
+  horizons_days: [3, 7, 14]
+  main_horizon: 7
+  post_failure_exclude_days: 7
+
+model:
+  dir: artifacts/models
+  folds:
+    - {train_end: "2026-08-10T18:00", test_start: "2026-08-17T18:00", test_end: "2026-09-07T18:00"}
+    - {train_end: "2026-08-31T18:00", test_start: "2026-09-07T18:00", test_end: "2026-10-01T18:00"}
+  alert_budget_per_week: 12
+  consecutive_readings_to_alert: 2
+  cooldown_days: 3
+  bootstrap_models: 5
+  seeds: [7, 21, 42]
+
+cost:
+  inspection_inr: 5000
+  sensor_check_inr: 1500
+  planned_repair_discount: 0.6          # planned repair ~60% of emergency cost (ASSUMED)
+  lost_production_inr_per_hour: {Low: 15000, Medium: 30000, High: 60000}   # ASSUMED
+  avoidable_share: {low: 0.4, mid: 0.6, high: 0.8}                         # ASSUMED
+  demand_multiplier: 1.0
+
+planning:
+  horizon_days: 3
+  shifts: [A, B]
+  shift_hours: 8
+  travel_overhead_hours: 3
+  solver_timeout_s: 8
+  technicians:
+    - {id: T-001, plant: Chennai,   skills: [mechanical, electrical]}
+    - {id: T-002, plant: Chennai,   skills: [mechanical]}
+    - {id: T-003, plant: Pune,      skills: [mechanical, electrical]}
+    - {id: T-004, plant: Pune,      skills: [instrumentation]}
+    - {id: T-005, plant: Bengaluru, skills: [mechanical, instrumentation]}
+    - {id: T-006, plant: Bengaluru, skills: [electrical]}
+  action_hours: {verify_sensor: 1, inspect: 2, planned_repair: 6, reduce_load: 0.5}
+  action_skill: {verify_sensor: instrumentation, inspect: mechanical, planned_repair: mechanical, reduce_load: mechanical}
+  component_part: {Bearing: bearing_kit, Seal: seal_kit, Drive: drive_belt_set, Electrical: motor_contactor, Cooling: cooling_fan}
+  spares_stock: {bearing_kit: 2, seal_kit: 1, drive_belt_set: 2, motor_contactor: 1, cooling_fan: 1}
+  spare_lead_time_days: {bearing_kit: 2, seal_kit: 4, drive_belt_set: 1, motor_contactor: 3, cooling_fan: 2}
+  production_freeze:            # no line-stopping work in these slots (peak orders)
+    - {plant: Pune, day: 0, shift: A}
+
+rag:
+  collection_docs: factory_knowledge
+  collection_failures: failure_signatures
+  dense_model: BAAI/bge-small-en-v1.5
+  sparse_model: Qdrant/bm25
+  top_k: 4
+  local_path: artifacts/qdrant
+
+llm:
+  model: gemini-2.5-flash
+  temperature: 0
+  max_calls_per_cycle: 12
+
+agents:
+  max_machines_to_investigate: 6
+
+api:
+  default_as_of: "2026-09-21T12:00"    # 4 days before EV-0060 (M-068, High-criticality Motor, Critical electrical failure, Sep 25). P2 confirms from backtest.
+  db_path: artifacts/app.db

@@ -1,0 +1,397 @@
+record_id,machine_id,event_timestamp,record_type,component,severity,downtime_hours,recorded_cost_inr,technician_id,technician_observation,status
+WO-00179,M-027,2026-07-01T06:00,Preventive maintenance,Seal,Routine,0,3785,T-012,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00234,M-041,2026-07-01T12:00,Preventive maintenance,Cooling,Routine,0,1162,T-013,Lubrication condition not documented during last service.,Open
+WO-00293,M-055,2026-07-01T12:00,Preventive maintenance,Bearing,Routine,0,5046,T-019,Lubrication condition not documented during last service.,Closed
+WO-00277,M-051,2026-07-01T18:00,Condition check,Cooling,Routine,0,4489,T-011,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00085,M-004,2026-07-02T06:00,Preventive maintenance,Drive,Routine,0,3126,T-005,Inspection postponed because the production line was occupied.,Open
+WO-00317,M-062,2026-07-02T06:00,Inspection,Drive,Routine,0,7972,T-008,Lubrication condition not documented during last service.,Closed
+WO-00093,M-006,2026-07-02T12:00,Condition check,Drive,Routine,0,1523,T-012,No unusual sound detected during routine walkaround.,Closed
+WO-00138,M-017,2026-07-02T18:00,Condition check,Seal,Routine,0,5310,T-003,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00178,M-027,2026-07-02T18:00,Preventive maintenance,Drive,Routine,0,5295,T-015,No unusual sound detected during routine walkaround.,Closed
+WO-00241,M-042,2026-07-02T18:00,Condition check,Drive,Routine,0,1506,T-003,No unusual sound detected during routine walkaround.,Closed
+WO-00162,M-023,2026-07-03T06:00,Preventive maintenance,Drive,Routine,0,4848,T-019,No unusual sound detected during routine walkaround.,Closed
+WO-00326,M-064,2026-07-03T06:00,Condition check,Seal,Routine,0,7278,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00386,M-078,2026-07-03T06:00,Preventive maintenance,Cooling,Routine,0,4109,T-015,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00249,M-044,2026-07-03T12:00,Inspection,Seal,Routine,0,7342,T-013,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00072,M-001,2026-07-03T18:00,Condition check,Drive,Routine,0,7421,T-003,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00250,M-044,2026-07-03T18:00,Condition check,Bearing,Routine,0,3898,T-001,No unusual sound detected during routine walkaround.,Open
+WO-00348,M-069,2026-07-03T18:00,Inspection,Drive,Routine,0,3667,T-019,No unusual sound detected during routine walkaround.,Open
+WO-00115,M-011,2026-07-04T06:00,Preventive maintenance,Seal,Routine,0,509,T-010,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00121,M-013,2026-07-04T12:00,Inspection,Bearing,Routine,0,5984,T-020,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00345,M-068,2026-07-05T06:00,Condition check,Seal,Routine,0,1506,T-001,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00125,M-014,2026-07-05T12:00,Condition check,Drive,Routine,0,588,T-014,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00165,M-024,2026-07-05T12:00,Preventive maintenance,Cooling,Routine,0,4806,T-010,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00329,M-065,2026-07-05T12:00,Inspection,Bearing,Routine,0,7265,T-005,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00177,M-027,2026-07-05T18:00,Condition check,Cooling,Routine,0,5681,T-017,No unusual sound detected during routine walkaround.,Open
+WO-00316,M-062,2026-07-06T06:00,Condition check,Bearing,Routine,0,7155,T-006,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00350,M-069,2026-07-06T06:00,Condition check,Seal,Routine,0,5375,T-017,Inspection postponed because the production line was occupied.,Closed
+WO-00375,M-075,2026-07-06T06:00,Preventive maintenance,Drive,Routine,0,3738,T-005,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00135,M-016,2026-07-06T12:00,Inspection,Seal,Routine,0,545,T-006,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00319,M-063,2026-07-06T18:00,Condition check,Electrical,Routine,0,6299,T-004,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00334,M-066,2026-07-06T18:00,Preventive maintenance,Cooling,Routine,0,2463,T-012,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00102,M-008,2026-07-07T06:00,Inspection,Drive,Routine,0,8786,T-013,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00262,M-047,2026-07-07T06:00,Inspection,Seal,Routine,0,8792,T-002,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00342,M-068,2026-07-07T06:00,Preventive maintenance,Cooling,Routine,0,3124,T-012,Lubrication condition not documented during last service.,Closed
+WO-00103,M-008,2026-07-07T12:00,Preventive maintenance,Cooling,Routine,0,6178,T-009,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00252,M-044,2026-07-07T12:00,Condition check,Cooling,Routine,0,5674,T-004,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00301,M-057,2026-07-07T12:00,Condition check,Cooling,Routine,0,1282,T-019,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00390,M-079,2026-07-07T12:00,Inspection,Cooling,Routine,0,3188,T-019,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00144,M-018,2026-07-07T18:00,Condition check,Electrical,Routine,0,3876,T-004,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00331,M-065,2026-07-09T06:00,Inspection,Seal,Routine,0,7686,T-018,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00276,M-051,2026-07-09T18:00,Condition check,Seal,Routine,0,1189,T-008,Inspection postponed because the production line was occupied.,Closed
+WO-00355,M-070,2026-07-09T18:00,Inspection,Seal,Routine,0,3232,T-008,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00328,M-065,2026-07-10T06:00,Preventive maintenance,Drive,Routine,0,4715,T-005,No unusual sound detected during routine walkaround.,Closed
+WO-00362,M-072,2026-07-10T06:00,Condition check,Bearing,Routine,0,6746,T-005,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00119,M-012,2026-07-10T12:00,Condition check,Seal,Routine,0,2812,T-012,Lubrication condition not documented during last service.,Open
+WO-00236,M-041,2026-07-10T18:00,Preventive maintenance,Bearing,Routine,0,8611,T-019,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00176,M-026,2026-07-11T06:00,Condition check,Bearing,Routine,0,1065,T-004,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00223,M-038,2026-07-11T18:00,Preventive maintenance,Electrical,Routine,0,5919,T-020,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00233,M-041,2026-07-11T18:00,Condition check,Electrical,Routine,0,1609,T-013,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00365,M-073,2026-07-11T18:00,Condition check,Electrical,Routine,0,869,T-016,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00391,M-079,2026-07-12T06:00,Inspection,Bearing,Routine,0,2089,T-020,No unusual sound detected during routine walkaround.,Closed
+WO-00392,M-080,2026-07-12T06:00,Inspection,Seal,Routine,0,3602,T-005,No unusual sound detected during routine walkaround.,Closed
+WO-00282,M-052,2026-07-12T12:00,Condition check,Drive,Routine,0,8520,T-003,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00081,M-003,2026-07-13T06:00,Preventive maintenance,Seal,Routine,0,4651,T-007,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00095,M-006,2026-07-13T06:00,Condition check,Electrical,Routine,0,1509,T-008,Lubrication condition not documented during last service.,Closed
+WO-00183,M-028,2026-07-13T06:00,Condition check,Drive,Routine,0,3971,T-011,Inspection postponed because the production line was occupied.,Closed
+WO-00346,M-069,2026-07-13T06:00,Preventive maintenance,Electrical,Routine,0,2174,T-015,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00153,M-021,2026-07-13T12:00,Inspection,Drive,Routine,0,7241,T-015,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00374,M-075,2026-07-13T12:00,Inspection,Cooling,Routine,0,4451,T-014,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00163,M-023,2026-07-14T06:00,Inspection,Cooling,Routine,0,6628,T-004,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00164,M-024,2026-07-15T12:00,Preventive maintenance,Seal,Routine,0,1548,T-017,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00320,M-063,2026-07-15T12:00,Inspection,Seal,Routine,0,8020,T-015,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00091,M-005,2026-07-16T06:00,Preventive maintenance,Drive,Routine,0,8521,T-005,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00273,M-050,2026-07-16T12:00,Condition check,Seal,Routine,0,8960,T-008,Lubrication condition not documented during last service.,Closed
+EV-0034,M-038,2026-07-17T18:00,Failure,Seal,Critical,13,489372,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0067,M-075,2026-07-18T12:00,Failure,Electrical,Critical,3,224865,,No unusual sound detected during routine walkaround.,Closed
+WO-00272,M-049,2026-07-18T18:00,Preventive maintenance,Seal,Routine,0,7028,T-006,No unusual sound detected during routine walkaround.,Open
+WO-00388,M-079,2026-07-18T18:00,Preventive maintenance,Drive,Routine,0,665,T-018,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00287,M-054,2026-07-19T06:00,Preventive maintenance,Bearing,Routine,0,4458,T-013,No unusual sound detected during routine walkaround.,Closed
+EV-0028,M-032,2026-07-19T12:00,Failure,Electrical,Critical,9,734751,,No unusual sound detected during routine walkaround.,Closed
+WO-00156,M-022,2026-07-19T18:00,Condition check,Seal,Routine,0,3447,T-020,Inspection postponed because the production line was occupied.,Closed
+WO-00118,M-012,2026-07-20T06:00,Preventive maintenance,Drive,Routine,0,1725,T-019,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00134,M-016,2026-07-20T12:00,Condition check,Electrical,Routine,0,1220,T-014,Inspection postponed because the production line was occupied.,Open
+EV-0061,M-069,2026-07-20T18:00,Failure,Bearing,Critical,11,559482,,Lubrication condition not documented during last service.,Closed
+WO-00304,M-058,2026-07-20T18:00,Preventive maintenance,Bearing,Routine,0,8875,T-017,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00109,M-010,2026-07-21T06:00,Preventive maintenance,Cooling,Routine,0,4086,T-012,No unusual sound detected during routine walkaround.,Open
+WO-00294,M-055,2026-07-21T06:00,Inspection,Bearing,Routine,0,2766,T-020,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00232,M-040,2026-07-21T12:00,Inspection,Bearing,Routine,0,7210,T-008,Lubrication condition not documented during last service.,Closed
+WO-00383,M-078,2026-07-21T12:00,Condition check,Cooling,Routine,0,2484,T-018,Inspection postponed because the production line was occupied.,Closed
+EV-0065,M-073,2026-07-21T18:00,Failure,Seal,Critical,15,419475,,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00152,M-021,2026-07-21T18:00,Condition check,Bearing,Routine,0,1704,T-009,Inspection postponed because the production line was occupied.,Closed
+WO-00312,M-060,2026-07-21T18:00,Condition check,Bearing,Routine,0,1822,T-018,No unusual sound detected during routine walkaround.,Closed
+WO-00359,M-072,2026-07-21T18:00,Condition check,Electrical,Routine,0,5330,T-014,Motor current rose during a production surge; no component failure confirmed.,Closed
+EV-0055,M-063,2026-07-22T12:00,Failure,Seal,Major,16,1281728,,Inspection postponed because the production line was occupied.,Closed
+WO-00098,M-007,2026-07-22T12:00,Inspection,Seal,Routine,0,6488,T-001,No unusual sound detected during routine walkaround.,Closed
+WO-00207,M-034,2026-07-22T12:00,Inspection,Cooling,Routine,0,8422,T-008,Lubrication condition not documented during last service.,Open
+EV-0018,M-020,2026-07-23T06:00,Failure,Drive,Critical,18,1016118,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00229,M-040,2026-07-23T06:00,Preventive maintenance,Bearing,Routine,0,4224,T-012,No unusual sound detected during routine walkaround.,Closed
+WO-00248,M-044,2026-07-23T06:00,Inspection,Cooling,Routine,0,2647,T-008,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00288,M-054,2026-07-23T06:00,Preventive maintenance,Bearing,Routine,0,2224,T-002,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00290,M-054,2026-07-23T06:00,Condition check,Electrical,Routine,0,5301,T-016,Inspection postponed because the production line was occupied.,Open
+WO-00104,M-008,2026-07-23T12:00,Inspection,Seal,Routine,0,1545,T-011,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00208,M-034,2026-07-23T12:00,Condition check,Bearing,Routine,0,1928,T-016,Motor current rose during a production surge; no component failure confirmed.,Open
+EV-0050,M-057,2026-07-24T06:00,Failure,Bearing,Critical,3,91572,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00169,M-025,2026-07-24T06:00,Preventive maintenance,Cooling,Routine,0,7051,T-014,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00170,M-025,2026-07-24T18:00,Condition check,Bearing,Routine,0,1965,T-004,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00203,M-033,2026-07-24T18:00,Preventive maintenance,Bearing,Routine,0,891,T-020,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+EV-0012,M-014,2026-07-25T06:00,Failure,Cooling,Critical,12,767016,,Inspection postponed because the production line was occupied.,Closed
+WO-00196,M-032,2026-07-25T06:00,Inspection,Seal,Routine,0,1511,T-016,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00325,M-064,2026-07-25T06:00,Preventive maintenance,Electrical,Routine,0,3124,T-009,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00373,M-075,2026-07-25T06:00,Preventive maintenance,Electrical,Routine,0,3168,T-001,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00237,M-041,2026-07-25T12:00,Inspection,Cooling,Routine,0,8820,T-016,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0006,M-008,2026-07-27T12:00,Failure,Drive,Major,19,1129189,,Inspection postponed because the production line was occupied.,Closed
+EV-0049,M-055,2026-07-27T12:00,Failure,Drive,Major,16,654736,,Lubrication condition not documented during last service.,Closed
+WO-00190,M-030,2026-07-27T12:00,Preventive maintenance,Bearing,Routine,0,3524,T-001,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00202,M-033,2026-07-27T12:00,Preventive maintenance,Seal,Routine,0,5615,T-006,No unusual sound detected during routine walkaround.,Open
+EV-0040,M-045,2026-07-28T06:00,Failure,Electrical,Major,6,515856,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00327,M-065,2026-07-28T06:00,Condition check,Electrical,Routine,0,5002,T-016,Inspection postponed because the production line was occupied.,Open
+WO-00385,M-078,2026-07-28T06:00,Condition check,Drive,Routine,0,6943,T-016,Lubrication condition not documented during last service.,Open
+WO-00155,M-022,2026-07-28T18:00,Condition check,Electrical,Routine,0,7986,T-005,Lubrication condition not documented during last service.,Closed
+EV-0001,M-002,2026-07-29T12:00,Failure,Bearing,Major,4,333324,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00105,M-009,2026-07-29T12:00,Condition check,Bearing,Routine,0,4272,T-019,Inspection postponed because the production line was occupied.,Closed
+WO-00077,M-002,2026-07-29T18:00,Inspection,Seal,Routine,0,6413,T-015,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00188,M-030,2026-07-29T18:00,Condition check,Seal,Routine,0,1797,T-014,Motor current rose during a production surge; no component failure confirmed.,Closed
+EV-0035,M-039,2026-07-30T06:00,Failure,Electrical,Major,16,640224,,No unusual sound detected during routine walkaround.,Closed
+WO-00161,M-023,2026-07-30T12:00,Preventive maintenance,Bearing,Routine,0,4763,T-001,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00367,M-073,2026-07-30T12:00,Condition check,Drive,Routine,0,7938,T-002,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00371,M-074,2026-07-30T18:00,Preventive maintenance,Bearing,Routine,0,6641,T-017,Inspection postponed because the production line was occupied.,Closed
+WO-00369,M-074,2026-07-31T18:00,Condition check,Drive,Routine,0,2216,T-004,No unusual sound detected during routine walkaround.,Open
+WO-00380,M-077,2026-07-31T18:00,Inspection,Bearing,Routine,0,7557,T-016,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00175,M-026,2026-08-01T12:00,Inspection,Drive,Routine,0,4610,T-002,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00389,M-079,2026-08-01T12:00,Preventive maintenance,Bearing,Routine,0,7712,T-019,Inspection postponed because the production line was occupied.,Open
+EV-0029,M-033,2026-08-01T18:00,Failure,Bearing,Major,17,946254,,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0062,M-070,2026-08-02T12:00,Failure,Cooling,Major,14,667100,,Lubrication condition not documented during last service.,Closed
+WO-00189,M-030,2026-08-02T12:00,Inspection,Seal,Routine,0,3475,T-010,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00255,M-045,2026-08-02T12:00,Inspection,Drive,Routine,0,6294,T-002,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+EV-0033,M-037,2026-08-02T18:00,Failure,Electrical,Major,3,225573,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+EV-0023,M-027,2026-08-03T06:00,Failure,Bearing,Critical,20,1700280,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00361,M-072,2026-08-03T06:00,Inspection,Electrical,Routine,0,5131,T-004,No unusual sound detected during routine walkaround.,Closed
+EV-0056,M-064,2026-08-04T06:00,Failure,Bearing,Major,15,689520,,Inspection postponed because the production line was occupied.,Closed
+WO-00154,M-021,2026-08-04T06:00,Condition check,Drive,Routine,0,6113,T-007,No unusual sound detected during routine walkaround.,Open
+WO-00245,M-043,2026-08-05T12:00,Condition check,Drive,Routine,0,4693,T-016,Lubrication condition not documented during last service.,Closed
+WO-00322,M-064,2026-08-05T18:00,Preventive maintenance,Drive,Routine,0,5168,T-009,No unusual sound detected during routine walkaround.,Closed
+WO-00351,M-070,2026-08-05T18:00,Preventive maintenance,Drive,Routine,0,8358,T-018,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+EV-0051,M-058,2026-08-06T06:00,Failure,Seal,Critical,12,729612,,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00214,M-036,2026-08-06T12:00,Inspection,Cooling,Routine,0,2820,T-001,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00377,M-076,2026-08-06T12:00,Inspection,Bearing,Routine,0,8530,T-017,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+EV-0013,M-015,2026-08-07T06:00,Failure,Cooling,Major,12,704232,,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00200,M-032,2026-08-07T06:00,Inspection,Bearing,Routine,0,5151,T-009,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00314,M-061,2026-08-07T12:00,Preventive maintenance,Cooling,Routine,0,2310,T-017,Inspection postponed because the production line was occupied.,Closed
+WO-00074,M-001,2026-08-07T18:00,Preventive maintenance,Bearing,Routine,0,7847,T-008,No unusual sound detected during routine walkaround.,Closed
+WO-00286,M-053,2026-08-07T18:00,Inspection,Drive,Routine,0,5003,T-013,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0017,M-019,2026-08-08T06:00,Failure,Seal,Major,5,114835,,Motor current rose during a production surge; no component failure confirmed.,Closed
+EV-0045,M-052,2026-08-08T18:00,Failure,Electrical,Major,18,747576,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00172,M-026,2026-08-08T18:00,Preventive maintenance,Electrical,Routine,0,4199,T-014,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00259,M-046,2026-08-09T06:00,Condition check,Drive,Routine,0,6230,T-005,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+EV-0007,M-009,2026-08-09T12:00,Failure,Bearing,Major,14,1030400,,Inspection postponed because the production line was occupied.,Closed
+WO-00073,M-001,2026-08-09T12:00,Condition check,Bearing,Routine,0,1467,T-017,No unusual sound detected during routine walkaround.,Open
+WO-00313,M-061,2026-08-09T18:00,Inspection,Cooling,Routine,0,6588,T-006,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00356,M-071,2026-08-09T18:00,Inspection,Electrical,Routine,0,4847,T-017,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00195,M-031,2026-08-10T06:00,Preventive maintenance,Seal,Routine,0,1522,T-001,Inspection postponed because the production line was occupied.,Open
+WO-00381,M-077,2026-08-10T06:00,Inspection,Seal,Routine,0,5174,T-019,Inspection postponed because the production line was occupied.,Open
+WO-00261,M-047,2026-08-10T12:00,Condition check,Electrical,Routine,0,7508,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00100,M-007,2026-08-10T18:00,Inspection,Drive,Routine,0,5079,T-007,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00256,M-046,2026-08-11T06:00,Inspection,Electrical,Routine,0,2448,T-001,No unusual sound detected during routine walkaround.,Closed
+WO-00235,M-041,2026-08-11T12:00,Condition check,Cooling,Routine,0,6861,T-014,Inspection postponed because the production line was occupied.,Closed
+WO-00387,M-078,2026-08-11T12:00,Preventive maintenance,Cooling,Routine,0,5017,T-008,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00394,M-080,2026-08-11T12:00,Condition check,Electrical,Routine,0,1574,T-002,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0002,M-003,2026-08-11T18:00,Failure,Seal,Major,6,510822,,No unusual sound detected during routine walkaround.,Closed
+WO-00078,M-002,2026-08-11T18:00,Condition check,Bearing,Routine,0,4607,T-008,Lubrication condition not documented during last service.,Closed
+WO-00260,M-047,2026-08-11T18:00,Condition check,Drive,Routine,0,8437,T-020,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0036,M-040,2026-08-12T06:00,Failure,Electrical,Major,8,705488,,Inspection postponed because the production line was occupied.,Closed
+WO-00096,M-006,2026-08-12T06:00,Inspection,Bearing,Routine,0,4257,T-014,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00088,M-004,2026-08-12T18:00,Preventive maintenance,Drive,Routine,0,8035,T-017,Lubrication condition not documented during last service.,Closed
+EV-0068,M-077,2026-08-13T12:00,Failure,Drive,Critical,3,155118,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00112,M-010,2026-08-13T12:00,Inspection,Seal,Routine,0,3896,T-007,Lubrication condition not documented during last service.,Closed
+WO-00281,M-052,2026-08-13T12:00,Inspection,Electrical,Routine,0,7592,T-016,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00147,M-019,2026-08-13T18:00,Preventive maintenance,Bearing,Routine,0,7447,T-020,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+EV-0030,M-034,2026-08-14T12:00,Failure,Seal,Major,9,408780,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00108,M-009,2026-08-14T18:00,Inspection,Seal,Routine,0,3002,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00167,M-025,2026-08-14T18:00,Inspection,Electrical,Routine,0,1429,T-001,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00254,M-045,2026-08-14T18:00,Condition check,Drive,Routine,0,7409,T-014,Lubrication condition not documented during last service.,Open
+WO-00307,M-059,2026-08-14T18:00,Preventive maintenance,Cooling,Routine,0,3520,T-019,Lubrication condition not documented during last service.,Closed
+WO-00131,M-015,2026-08-15T06:00,Inspection,Bearing,Routine,0,3285,T-004,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00128,M-015,2026-08-15T12:00,Condition check,Drive,Routine,0,4208,T-014,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00192,M-031,2026-08-15T18:00,Condition check,Cooling,Routine,0,8461,T-010,Lubrication condition not documented during last service.,Closed
+WO-00357,M-071,2026-08-15T18:00,Preventive maintenance,Cooling,Routine,0,8551,T-020,Inspection postponed because the production line was occupied.,Open
+EV-0024,M-028,2026-08-16T06:00,Failure,Drive,Major,11,530794,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00140,M-018,2026-08-16T06:00,Preventive maintenance,Electrical,Routine,0,5749,T-006,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00228,M-039,2026-08-16T06:00,Inspection,Bearing,Routine,0,1200,T-012,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00142,M-018,2026-08-16T12:00,Condition check,Electrical,Routine,0,4263,T-017,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00181,M-028,2026-08-16T12:00,Condition check,Drive,Routine,0,7439,T-018,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00266,M-048,2026-08-16T18:00,Condition check,Seal,Routine,0,1019,T-014,Inspection postponed because the production line was occupied.,Open
+WO-00366,M-073,2026-08-16T18:00,Condition check,Bearing,Routine,0,4217,T-019,Lubrication condition not documented during last service.,Closed
+EV-0058,M-065,2026-08-17T06:00,Failure,Drive,Major,10,615100,,Inspection postponed because the production line was occupied.,Closed
+WO-00079,M-002,2026-08-17T06:00,Condition check,Electrical,Routine,0,3655,T-018,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00396,M-080,2026-08-17T06:00,Preventive maintenance,Seal,Routine,0,4595,T-011,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00206,M-034,2026-08-17T12:00,Preventive maintenance,Bearing,Routine,0,7119,T-015,No unusual sound detected during routine walkaround.,Open
+WO-00106,M-009,2026-08-18T06:00,Condition check,Electrical,Routine,0,642,T-002,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00289,M-054,2026-08-18T06:00,Condition check,Seal,Routine,0,5058,T-004,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00353,M-070,2026-08-18T12:00,Preventive maintenance,Drive,Routine,0,1874,T-009,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0019,M-022,2026-08-18T18:00,Failure,Electrical,Major,13,581763,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00217,M-037,2026-08-18T18:00,Inspection,Cooling,Routine,0,6685,T-020,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00097,M-007,2026-08-19T06:00,Inspection,Drive,Routine,0,4380,T-015,Inspection postponed because the production line was occupied.,Closed
+WO-00321,M-063,2026-08-19T06:00,Preventive maintenance,Seal,Routine,0,5888,T-004,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0052,M-059,2026-08-19T12:00,Failure,Drive,Critical,8,615744,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00168,M-025,2026-08-19T18:00,Inspection,Seal,Routine,0,2570,T-005,No unusual sound detected during routine walkaround.,Closed
+WO-00382,M-077,2026-08-20T12:00,Condition check,Drive,Routine,0,4354,T-002,Inspection postponed because the production line was occupied.,Open
+WO-00198,M-032,2026-08-20T18:00,Preventive maintenance,Drive,Routine,0,1862,T-014,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00378,M-076,2026-08-21T06:00,Preventive maintenance,Bearing,Routine,0,8990,T-020,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+EV-0046,M-053,2026-08-21T12:00,Failure,Bearing,Critical,17,1267265,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00090,M-005,2026-08-21T12:00,Inspection,Electrical,Routine,0,2147,T-012,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00216,M-036,2026-08-21T12:00,Preventive maintenance,Seal,Routine,0,4112,T-008,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00308,M-059,2026-08-21T12:00,Preventive maintenance,Electrical,Routine,0,1090,T-010,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00110,M-010,2026-08-21T18:00,Condition check,Drive,Routine,0,8574,T-011,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00212,M-035,2026-08-21T18:00,Inspection,Bearing,Routine,0,6263,T-019,No unusual sound detected during routine walkaround.,Closed
+EV-0008,M-010,2026-08-22T12:00,Failure,Cooling,Major,16,828576,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00300,M-057,2026-08-22T12:00,Condition check,Bearing,Routine,0,2996,T-016,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00107,M-009,2026-08-22T18:00,Condition check,Bearing,Routine,0,7731,T-011,Motor current rose during a production surge; no component failure confirmed.,Closed
+EV-0041,M-047,2026-08-23T06:00,Failure,Drive,Critical,14,340872,,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00220,M-037,2026-08-23T06:00,Preventive maintenance,Electrical,Routine,0,8086,T-004,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00243,M-043,2026-08-23T06:00,Condition check,Bearing,Routine,0,8876,T-014,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00080,M-003,2026-08-23T12:00,Inspection,Cooling,Routine,0,6755,T-017,No unusual sound detected during routine walkaround.,Closed
+EV-0003,M-004,2026-08-24T12:00,Failure,Cooling,Critical,17,986170,,No unusual sound detected during routine walkaround.,Closed
+WO-00296,M-056,2026-08-24T18:00,Preventive maintenance,Bearing,Routine,0,4553,T-017,No unusual sound detected during routine walkaround.,Closed
+WO-00270,M-049,2026-08-25T18:00,Inspection,Seal,Routine,0,6764,T-002,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00298,M-056,2026-08-25T18:00,Preventive maintenance,Bearing,Routine,0,8545,T-015,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00113,M-011,2026-08-26T06:00,Condition check,Drive,Routine,0,5294,T-002,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00191,M-031,2026-08-26T06:00,Preventive maintenance,Drive,Routine,0,3461,T-013,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00284,M-053,2026-08-26T06:00,Inspection,Seal,Routine,0,8300,T-016,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+EV-0069,M-078,2026-08-26T12:00,Failure,Drive,Critical,12,478632,,Lubrication condition not documented during last service.,Closed
+WO-00227,M-039,2026-08-26T12:00,Preventive maintenance,Seal,Routine,0,4002,T-020,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00376,M-076,2026-08-26T12:00,Preventive maintenance,Cooling,Routine,0,8373,T-010,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00084,M-003,2026-08-26T18:00,Preventive maintenance,Electrical,Routine,0,1158,T-005,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00318,M-062,2026-08-27T06:00,Preventive maintenance,Seal,Routine,0,3738,T-013,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00330,M-065,2026-08-27T06:00,Preventive maintenance,Seal,Routine,0,2986,T-004,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0031,M-035,2026-08-27T12:00,Failure,Electrical,Major,6,526152,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00225,M-039,2026-08-27T12:00,Preventive maintenance,Cooling,Routine,0,3849,T-009,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00299,M-057,2026-08-27T18:00,Condition check,Cooling,Routine,0,1515,T-019,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00210,M-035,2026-08-28T06:00,Condition check,Cooling,Routine,0,5627,T-008,Inspection postponed because the production line was occupied.,Open
+EV-0063,M-072,2026-08-28T18:00,Failure,Drive,Major,10,781810,,Lubrication condition not documented during last service.,Closed
+WO-00082,M-003,2026-08-28T18:00,Condition check,Drive,Routine,0,7244,T-020,Inspection postponed because the production line was occupied.,Open
+EV-0026,M-029,2026-08-29T06:00,Failure,Electrical,Critical,16,1420080,,No unusual sound detected during routine walkaround.,Closed
+WO-00120,M-013,2026-08-29T12:00,Preventive maintenance,Electrical,Routine,0,2609,T-006,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00306,M-058,2026-08-29T12:00,Condition check,Bearing,Routine,0,8474,T-004,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00332,M-066,2026-08-29T12:00,Condition check,Drive,Routine,0,8747,T-014,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00347,M-069,2026-08-29T12:00,Preventive maintenance,Electrical,Routine,0,4968,T-012,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00358,M-071,2026-08-30T06:00,Inspection,Seal,Routine,0,6289,T-009,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00244,M-043,2026-08-30T12:00,Inspection,Cooling,Routine,0,3929,T-010,Lubrication condition not documented during last service.,Open
+WO-00297,M-056,2026-08-30T12:00,Inspection,Cooling,Routine,0,7678,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00174,M-026,2026-08-30T18:00,Condition check,Electrical,Routine,0,3554,T-016,Inspection postponed because the production line was occupied.,Closed
+WO-00384,M-078,2026-08-30T18:00,Condition check,Drive,Routine,0,8304,T-016,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00123,M-013,2026-08-31T06:00,Preventive maintenance,Bearing,Routine,0,6000,T-016,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+EV-0020,M-023,2026-08-31T12:00,Failure,Drive,Critical,8,515256,,Inspection postponed because the production line was occupied.,Closed
+WO-00133,M-016,2026-08-31T12:00,Condition check,Cooling,Routine,0,6407,T-012,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00160,M-023,2026-08-31T12:00,Preventive maintenance,Bearing,Routine,0,3105,T-005,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00185,M-029,2026-08-31T12:00,Inspection,Electrical,Routine,0,5541,T-004,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00218,M-037,2026-08-31T12:00,Inspection,Seal,Routine,0,1083,T-018,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00341,M-068,2026-08-31T18:00,Inspection,Bearing,Routine,0,2000,T-005,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00315,M-061,2026-09-01T06:00,Preventive maintenance,Electrical,Routine,0,4751,T-010,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+EV-0053,M-060,2026-09-01T12:00,Failure,Drive,Major,8,191256,,No unusual sound detected during routine walkaround.,Closed
+WO-00111,M-010,2026-09-01T18:00,Condition check,Seal,Routine,0,5155,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0014,M-017,2026-09-02T06:00,Failure,Seal,Major,13,1034371,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00124,M-013,2026-09-02T06:00,Inspection,Cooling,Routine,0,528,T-008,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0057,M-064,2026-09-02T18:00,Failure,Bearing,Critical,16,607536,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00278,M-051,2026-09-02T18:00,Preventive maintenance,Electrical,Routine,0,6524,T-009,No unusual sound detected during routine walkaround.,Closed
+WO-00089,M-005,2026-09-03T06:00,Inspection,Drive,Routine,0,2414,T-010,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00339,M-067,2026-09-03T12:00,Inspection,Electrical,Routine,0,5625,T-020,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0047,M-054,2026-09-03T18:00,Failure,Cooling,Major,15,1295145,,Lubrication condition not documented during last service.,Closed
+WO-00343,M-068,2026-09-03T18:00,Preventive maintenance,Seal,Routine,0,6904,T-011,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00184,M-029,2026-09-04T06:00,Inspection,Drive,Routine,0,2439,T-003,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00219,M-037,2026-09-04T06:00,Condition check,Drive,Routine,0,888,T-019,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00263,M-047,2026-09-04T06:00,Preventive maintenance,Bearing,Routine,0,6214,T-009,Lubrication condition not documented during last service.,Closed
+WO-00352,M-070,2026-09-04T06:00,Preventive maintenance,Cooling,Routine,0,564,T-012,No unusual sound detected during routine walkaround.,Closed
+WO-00209,M-034,2026-09-04T12:00,Condition check,Electrical,Routine,0,766,T-007,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00292,M-055,2026-09-04T18:00,Inspection,Bearing,Routine,0,6457,T-015,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00182,M-028,2026-09-05T06:00,Preventive maintenance,Cooling,Routine,0,7614,T-004,Lubrication condition not documented during last service.,Closed
+EV-0042,M-048,2026-09-05T12:00,Failure,Cooling,Major,5,146680,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00137,M-017,2026-09-05T12:00,Condition check,Drive,Routine,0,670,T-009,Inspection postponed because the production line was occupied.,Closed
+WO-00230,M-040,2026-09-05T12:00,Condition check,Cooling,Routine,0,4482,T-014,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00148,M-020,2026-09-06T06:00,Preventive maintenance,Bearing,Routine,0,4996,T-014,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0004,M-005,2026-09-06T12:00,Failure,Cooling,Major,20,1584800,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00275,M-050,2026-09-06T18:00,Preventive maintenance,Electrical,Routine,0,4513,T-011,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00117,M-012,2026-09-07T06:00,Preventive maintenance,Seal,Routine,0,7237,T-014,Lubrication condition not documented during last service.,Open
+WO-00280,M-052,2026-09-07T12:00,Preventive maintenance,Electrical,Routine,0,1009,T-016,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00295,M-055,2026-09-07T12:00,Inspection,Bearing,Routine,0,7382,T-008,Motor current rose during a production surge; no component failure confirmed.,Closed
+EV-0037,M-042,2026-09-07T18:00,Failure,Seal,Major,6,517548,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00338,M-067,2026-09-07T18:00,Condition check,Seal,Routine,0,6782,T-010,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00150,M-020,2026-09-08T12:00,Condition check,Electrical,Routine,0,5938,T-018,Motor current rose during a production surge; no component failure confirmed.,Open
+EV-0070,M-079,2026-09-08T18:00,Failure,Electrical,Critical,20,556920,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00130,M-015,2026-09-08T18:00,Preventive maintenance,Bearing,Routine,0,3348,T-007,No unusual sound detected during routine walkaround.,Closed
+WO-00205,M-033,2026-09-08T18:00,Condition check,Drive,Routine,0,7586,T-009,No unusual sound detected during routine walkaround.,Open
+WO-00242,M-042,2026-09-08T18:00,Preventive maintenance,Bearing,Routine,0,5344,T-006,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00340,M-067,2026-09-09T06:00,Preventive maintenance,Bearing,Routine,0,6911,T-015,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+WO-00083,M-003,2026-09-09T12:00,Preventive maintenance,Seal,Routine,0,4645,T-008,Lubrication condition not documented during last service.,Open
+WO-00193,M-031,2026-09-09T12:00,Inspection,Drive,Routine,0,4005,T-008,Inspection postponed because the production line was occupied.,Closed
+WO-00199,M-032,2026-09-09T18:00,Condition check,Drive,Routine,0,2713,T-004,Lubrication condition not documented during last service.,Closed
+WO-00267,M-048,2026-09-09T18:00,Preventive maintenance,Drive,Routine,0,4430,T-004,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00363,M-073,2026-09-09T18:00,Preventive maintenance,Drive,Routine,0,1345,T-007,Lubrication condition not documented during last service.,Closed
+WO-00197,M-032,2026-09-10T12:00,Preventive maintenance,Bearing,Routine,0,4551,T-004,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00253,M-045,2026-09-10T12:00,Preventive maintenance,Electrical,Routine,0,3392,T-019,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00337,M-067,2026-09-10T12:00,Inspection,Electrical,Routine,0,8965,T-013,No unusual sound detected during routine walkaround.,Closed
+EV-0064,M-073,2026-09-10T18:00,Failure,Drive,Major,13,302978,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00239,M-042,2026-09-10T18:00,Inspection,Seal,Routine,0,7553,T-019,No unusual sound detected during routine walkaround.,Open
+WO-00251,M-044,2026-09-10T18:00,Inspection,Seal,Routine,0,686,T-014,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+EV-0027,M-030,2026-09-11T12:00,Failure,Drive,Major,10,362070,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00257,M-046,2026-09-12T06:00,Inspection,Drive,Routine,0,5522,T-002,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00221,M-037,2026-09-12T12:00,Condition check,Cooling,Routine,0,8856,T-018,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00268,M-048,2026-09-12T12:00,Preventive maintenance,Electrical,Routine,0,8630,T-013,Inspection postponed because the production line was occupied.,Open
+WO-00349,M-069,2026-09-12T12:00,Preventive maintenance,Bearing,Routine,0,1806,T-013,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+EV-0059,M-067,2026-09-12T18:00,Failure,Bearing,Critical,18,1284732,,Lubrication condition not documented during last service.,Closed
+WO-00344,M-068,2026-09-13T06:00,Inspection,Cooling,Routine,0,4621,T-010,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+EV-0021,M-024,2026-09-13T12:00,Failure,Seal,Major,14,452760,,Lubrication condition not documented during last service.,Closed
+WO-00372,M-075,2026-09-13T12:00,Condition check,Bearing,Routine,0,6369,T-005,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00126,M-014,2026-09-14T06:00,Condition check,Drive,Routine,0,3517,T-001,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00238,M-042,2026-09-14T12:00,Condition check,Cooling,Routine,0,5857,T-020,Inspection postponed because the production line was occupied.,Open
+WO-00283,M-053,2026-09-14T12:00,Inspection,Bearing,Routine,0,1252,T-007,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00379,M-076,2026-09-14T12:00,Inspection,Bearing,Routine,0,5631,T-006,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00393,M-080,2026-09-14T12:00,Preventive maintenance,Bearing,Routine,0,2730,T-017,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+EV-0025,M-028,2026-09-14T18:00,Failure,Bearing,Major,9,247221,,Inspection postponed because the production line was occupied.,Closed
+WO-00099,M-007,2026-09-15T06:00,Preventive maintenance,Electrical,Routine,0,8237,T-013,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00310,M-060,2026-09-15T06:00,Inspection,Cooling,Routine,0,749,T-009,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+EV-0015,M-018,2026-09-15T18:00,Failure,Drive,Major,5,205630,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00171,M-025,2026-09-16T06:00,Condition check,Drive,Routine,0,2362,T-007,Lubrication condition not documented during last service.,Closed
+EV-0048,M-055,2026-09-16T18:00,Failure,Seal,Major,18,595314,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00116,M-011,2026-09-17T06:00,Inspection,Electrical,Routine,0,3016,T-018,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00246,M-043,2026-09-17T06:00,Condition check,Drive,Routine,0,7325,T-014,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00265,M-048,2026-09-17T06:00,Preventive maintenance,Bearing,Routine,0,6574,T-013,Inspection postponed because the production line was occupied.,Open
+WO-00264,M-047,2026-09-17T12:00,Preventive maintenance,Seal,Routine,0,2441,T-011,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Open
+EV-0010,M-012,2026-09-17T18:00,Failure,Electrical,Critical,15,939510,,Inspection postponed because the production line was occupied.,Closed
+WO-00335,M-066,2026-09-17T18:00,Inspection,Cooling,Routine,0,8216,T-009,Motor current rose during a production surge; no component failure confirmed.,Closed
+EV-0043,M-049,2026-09-18T06:00,Failure,Electrical,Major,7,303296,,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00222,M-038,2026-09-18T12:00,Preventive maintenance,Drive,Routine,0,8879,T-003,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00305,M-058,2026-09-18T12:00,Preventive maintenance,Seal,Routine,0,2046,T-020,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00146,M-019,2026-09-19T06:00,Condition check,Seal,Routine,0,4856,T-007,Inspection postponed because the production line was occupied.,Closed
+WO-00213,M-035,2026-09-19T06:00,Preventive maintenance,Electrical,Routine,0,7647,T-012,Inspection postponed because the production line was occupied.,Open
+WO-00323,M-064,2026-09-19T06:00,Condition check,Electrical,Routine,0,974,T-009,No unusual sound detected during routine walkaround.,Closed
+WO-00324,M-064,2026-09-19T06:00,Inspection,Drive,Routine,0,6705,T-011,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00336,M-067,2026-09-19T06:00,Preventive maintenance,Bearing,Routine,0,2149,T-015,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00157,M-022,2026-09-19T12:00,Preventive maintenance,Bearing,Routine,0,1972,T-004,Lubrication condition not documented during last service.,Open
+WO-00285,M-053,2026-09-19T12:00,Condition check,Cooling,Routine,0,1881,T-010,Lubrication condition not documented during last service.,Open
+WO-00258,M-046,2026-09-20T06:00,Inspection,Drive,Routine,0,5807,T-009,Motor current rose during a production surge; no component failure confirmed.,Open
+EV-0009,M-010,2026-09-20T12:00,Failure,Bearing,Critical,7,629909,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0038,M-043,2026-09-20T12:00,Failure,Seal,Major,8,291152,,No unusual sound detected during routine walkaround.,Closed
+EV-0071,M-080,2026-09-21T06:00,Failure,Electrical,Major,12,969600,,Inspection postponed because the production line was occupied.,Closed
+WO-00136,M-016,2026-09-21T06:00,Condition check,Bearing,Routine,0,8282,T-019,Lubrication condition not documented during last service.,Closed
+WO-00274,M-050,2026-09-21T06:00,Inspection,Drive,Routine,0,4339,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00166,M-024,2026-09-21T12:00,Inspection,Cooling,Routine,0,740,T-002,No unusual sound detected during routine walkaround.,Closed
+WO-00194,M-031,2026-09-21T18:00,Inspection,Seal,Routine,0,8884,T-010,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Open
+WO-00291,M-055,2026-09-21T18:00,Condition check,Seal,Routine,0,6477,T-001,Motor current rose during a production surge; no component failure confirmed.,Open
+WO-00368,M-074,2026-09-22T06:00,Inspection,Seal,Routine,0,5939,T-013,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+EV-0032,M-037,2026-09-22T12:00,Failure,Cooling,Critical,13,708409,,Inspection postponed because the production line was occupied.,Closed
+WO-00086,M-004,2026-09-22T12:00,Condition check,Drive,Routine,0,2380,T-019,Inspection postponed because the production line was occupied.,Open
+WO-00129,M-015,2026-09-22T18:00,Preventive maintenance,Cooling,Routine,0,8061,T-017,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0066,M-074,2026-09-23T06:00,Failure,Cooling,Major,14,827120,,Inspection postponed because the production line was occupied.,Closed
+WO-00186,M-029,2026-09-23T18:00,Inspection,Cooling,Routine,0,5102,T-011,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00087,M-004,2026-09-24T06:00,Preventive maintenance,Cooling,Routine,0,7137,T-008,No unusual sound detected during routine walkaround.,Open
+WO-00141,M-018,2026-09-24T12:00,Inspection,Electrical,Routine,0,1353,T-014,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00303,M-058,2026-09-25T06:00,Preventive maintenance,Seal,Routine,0,8878,T-008,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+EV-0060,M-068,2026-09-25T12:00,Failure,Electrical,Critical,14,1126384,,Lubrication condition not documented during last service.,Closed
+WO-00122,M-013,2026-09-25T12:00,Preventive maintenance,Seal,Routine,0,7428,T-013,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00127,M-014,2026-09-25T12:00,Inspection,Bearing,Routine,0,4211,T-013,Inspection postponed because the production line was occupied.,Closed
+WO-00302,M-058,2026-09-25T12:00,Condition check,Drive,Routine,0,4116,T-016,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00311,M-060,2026-09-25T12:00,Condition check,Electrical,Routine,0,3444,T-006,No unusual sound detected during routine walkaround.,Closed
+WO-00145,M-019,2026-09-25T18:00,Preventive maintenance,Bearing,Routine,0,1418,T-016,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00180,M-028,2026-09-26T06:00,Condition check,Bearing,Routine,0,3816,T-007,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00370,M-074,2026-09-26T06:00,Inspection,Electrical,Routine,0,7669,T-010,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+EV-0022,M-025,2026-09-26T12:00,Failure,Seal,Major,17,1314185,,Inspection postponed because the production line was occupied.,Closed
+WO-00159,M-023,2026-09-26T12:00,Condition check,Seal,Routine,0,8155,T-004,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00211,M-035,2026-09-26T12:00,Preventive maintenance,Seal,Routine,0,6511,T-005,Inspection postponed because the production line was occupied.,Open
+EV-0054,M-062,2026-09-27T06:00,Failure,Cooling,Major,20,1287020,,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+EV-0016,M-019,2026-09-28T12:00,Failure,Cooling,Critical,14,449568,,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00101,M-008,2026-09-28T18:00,Inspection,Drive,Routine,0,610,T-004,Lubrication condition not documented during last service.,Closed
+WO-00354,M-070,2026-09-28T18:00,Inspection,Electrical,Routine,0,4858,T-004,No unusual sound detected during routine walkaround.,Closed
+WO-00092,M-006,2026-09-29T06:00,Preventive maintenance,Bearing,Routine,0,3959,T-016,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00187,M-030,2026-09-29T06:00,Preventive maintenance,Seal,Routine,0,1211,T-010,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00279,M-052,2026-09-29T06:00,Preventive maintenance,Drive,Routine,0,7290,T-001,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00360,M-072,2026-09-29T12:00,Preventive maintenance,Seal,Routine,0,6602,T-014,Motor current rose during a production surge; no component failure confirmed.,Open
+EV-0011,M-013,2026-09-30T12:00,Failure,Bearing,Major,4,358672,,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00215,M-036,2026-09-30T18:00,Preventive maintenance,Electrical,Routine,0,5376,T-016,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0044,M-050,2026-10-01T06:00,Failure,Seal,Major,16,765600,,Inspection postponed because the production line was occupied.,Closed
+WO-00271,M-049,2026-10-01T06:00,Preventive maintenance,Electrical,Routine,0,7004,T-016,Motor current rose during a production surge; no component failure confirmed.,Open
+EV-0005,M-007,2026-10-02T06:00,Failure,Cooling,Major,17,1371220,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00114,M-011,2026-10-02T06:00,Condition check,Seal,Routine,0,3688,T-007,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00226,M-039,2026-10-02T12:00,Preventive maintenance,Electrical,Routine,0,8097,T-008,Lubrication condition not documented during last service.,Closed
+WO-00139,M-017,2026-10-03T06:00,Inspection,Seal,Routine,0,4943,T-019,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00333,M-066,2026-10-03T12:00,Inspection,Seal,Routine,0,2495,T-017,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+EV-0039,M-044,2026-10-03T18:00,Failure,Drive,Major,7,625849,,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00224,M-038,2026-10-03T18:00,Condition check,Bearing,Routine,0,1458,T-017,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Open
+WO-00094,M-006,2026-10-04T06:00,Condition check,Bearing,Routine,0,7982,T-014,Temperature reading differs from handheld measurement; sensor calibration may be needed.,Closed
+WO-00240,M-042,2026-10-04T06:00,Condition check,Seal,Routine,0,7658,T-013,Lubrication condition not documented during last service.,Closed
+WO-00076,M-002,2026-10-04T18:00,Condition check,Electrical,Routine,0,6321,T-001,"Operator reported brief rattling, but subsequent inspection did not reproduce the symptom.",Closed
+WO-00247,M-043,2026-10-04T18:00,Inspection,Cooling,Routine,0,8886,T-020,Previous inspection noted possible mounting looseness; confirmation pending.,Closed
+WO-00309,M-059,2026-10-04T18:00,Condition check,Drive,Routine,0,6514,T-012,Lubrication condition not documented during last service.,Closed
+WO-00075,M-001,2026-10-05T06:00,Condition check,Bearing,Routine,0,6455,T-006,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00149,M-020,2026-10-05T18:00,Preventive maintenance,Seal,Routine,0,1878,T-003,No unusual sound detected during routine walkaround.,Closed
+WO-00395,M-080,2026-10-05T18:00,Condition check,Bearing,Routine,0,3144,T-019,No unusual sound detected during routine walkaround.,Open
+WO-00132,M-015,2026-10-06T06:00,Inspection,Bearing,Routine,0,7440,T-018,No unusual sound detected during routine walkaround.,Closed
+WO-00173,M-026,2026-10-06T06:00,Preventive maintenance,Cooling,Routine,0,3341,T-011,Lubrication condition not documented during last service.,Closed
+WO-00364,M-073,2026-10-06T12:00,Inspection,Seal,Routine,0,4915,T-017,No unusual sound detected during routine walkaround.,Closed
+WO-00231,M-040,2026-10-06T18:00,Condition check,Seal,Routine,0,585,T-020,No unusual sound detected during routine walkaround.,Open
+WO-00269,M-048,2026-10-06T18:00,Inspection,Cooling,Routine,0,6504,T-002,Inspection postponed because the production line was occupied.,Closed
+WO-00158,M-022,2026-10-07T06:00,Inspection,Bearing,Routine,0,5337,T-009,Vibration intermittently increases during high-load operation; verify with follow-up measurement.,Closed
+WO-00204,M-033,2026-10-07T06:00,Inspection,Bearing,Routine,0,7487,T-005,Previous inspection noted possible mounting looseness; confirmation pending.,Open
+WO-00151,M-020,2026-10-07T12:00,Preventive maintenance,Bearing,Routine,0,3833,T-003,Motor current rose during a production surge; no component failure confirmed.,Closed
+WO-00201,M-033,2026-10-07T18:00,Condition check,Drive,Routine,0,2896,T-006,Lubrication condition not documented during last service.,Closed
+WO-00143,M-018,2026-10-08T06:00,Inspection,Cooling,Routine,0,5497,T-004,Motor current rose during a production surge; no component failure confirmed.,Open

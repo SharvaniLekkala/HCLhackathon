@@ -1,0 +1,9 @@
+.git
+.pytest_cache
+.vscode
+__pycache__
+frontend/node_modules
+frontend/dist
+artifacts/qdrant
+artifacts/app.db
+.env

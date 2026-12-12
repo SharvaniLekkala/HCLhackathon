@@ -1,0 +1,12 @@
+.env
+docs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+artifacts/qdrant/
+artifacts/app.db
+artifacts/db/
+frontend/node_modules/
+frontend/dist/
+README.md
